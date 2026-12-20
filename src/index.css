@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-swiggy-orange: #FC8019;
+  --color-swiggy-orange-hover: #E06D0D;
+  --color-swiggy-green: #60B246;
+  --color-swiggy-deep-green: #1BA672;
+  --color-swiggy-red: #E43B4F;
+  --color-swiggy-charcoal: #282C3F;
+  --color-swiggy-slate: #686B78;
+  --color-swiggy-muted: #93959F;
+  --color-swiggy-border: #E9E9EB;
+  --color-swiggy-surface: #F1F1F6;
+}
+
+:root {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #282C3F;
+  background-color: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Slide-in animations for drawers, modals, and toasts */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms ease-out forwards;
+}
+
+.animate-scale-up {
+  animation: scaleUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-up {
+  animation: toastUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Carousel edge fade */
+.carousel-mask {
+  mask-image: linear-gradient(to right, black 0%, black 96%, transparent 100%);
+}
+.carousel-mask-both {
+  mask-image: linear-gradient(to right, transparent 0%, black 3%, black 96%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-in-right,
+  .animate-slide-in-left,
+  .animate-fade-in,
+  .animate-scale-up,
+  .animate-toast-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Swiggy Food Delivery",
+  "description": "Order food online from top restaurants near you with live menu search, filters, cart checkout, coupons, and order tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
